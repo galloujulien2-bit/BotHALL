@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const { MediaGalleryBuilder, MediaGalleryItemBuilder, ContainerBuilder } = require('discord.js');
 
-const BANNER = path.join(__dirname, '..', 'assets', 'ticket_support.gif');
+const BANNER = path.join(__dirname, 'ticket_support.gif');
 
 const { COLORS } = ui;
 const P = PermissionFlagsBits;

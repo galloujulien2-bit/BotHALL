@@ -1,7 +1,7 @@
 // Sauvegarde des données dans un salon Discord privé : sur Render (fichiers effacés à chaque
 // redémarrage), le bot récupère tout seul ses réglages, l'XP, les quêtes... au démarrage.
 const { ChannelType, PermissionFlagsBits, AttachmentBuilder } = require('discord.js');
-const config = require('../config.json');
+const config = require('./config.json');
 const store = require('./store');
 
 const NAME = 'bot-backup';

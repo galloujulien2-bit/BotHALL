@@ -5,7 +5,7 @@ const {
   SeparatorSpacingSize,
   MessageFlags
 } = require('discord.js');
-const config = require('../config.json');
+const config = require('./config.json');
 const store = require('./store');
 
 const hex = (v, d) => (v ? parseInt(String(v).replace('#', ''), 16) : d);

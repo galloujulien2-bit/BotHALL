@@ -18,12 +18,12 @@ try {
 }
 const fs = require('fs');
 
-const BG_DIR = path.join(__dirname, '..', 'assets', 'backgrounds');
+const BG_DIR = __dirname;
 const BG_COUNT = 5;
 // Polices avec secours pour les caractères spéciaux (sinon ils s'affichent en carrés)
 // Polices fournies dans assets/fonts (marche aussi sur Render / Linux)
 if (Canvas) {
-  const FONT_DIR = path.join(__dirname, '..', 'assets', 'fonts');
+  const FONT_DIR = __dirname;
   for (const [file, family] of [
     ['Poppins-Regular.ttf', 'Poppins'],
     ['Poppins-Bold.ttf', 'Poppins'],

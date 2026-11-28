@@ -204,7 +204,7 @@ function voiceTick(client) {
 
 /* ---------- quêtes automatiques (une par membre, tirée au hasard) ---------- */
 
-const config = require('../config.json');
+const config = require('./config.json');
 
 const UNITS = {
   msgs: 'messages',
@@ -334,14 +334,15 @@ async function newQuest(member) {
 
 const fs = require('fs');
 const path = require('path');
-const QUEST_DIR = path.join(__dirname, '..', 'assets', 'quests');
+const QUEST_DIR = __dirname;
 const MEDIA_EXT = /\.(gif|png|jpe?g|webp)$/i;
 
 // GIF du dossier assets/quests + liens dans config.json > questGifs
 function questMedia() {
   let files = [];
   try {
-    files = fs.readdirSync(QUEST_DIR).filter((f) => MEDIA_EXT.test(f)).map((f) => ({ file: f }));
+    const QUEST_FILES = ['canards.gif', 'train.gif', 'nuages.gif', 'oranges.png', 'flan.png'];
+    files = fs.readdirSync(QUEST_DIR).filter((f) => QUEST_FILES.includes(f)).map((f) => ({ file: f }));
   } catch {
     // dossier absent
   }

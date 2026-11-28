@@ -13,7 +13,7 @@ const {
   TextInputBuilder,
   TextInputStyle
 } = require('discord.js');
-const config = require('../config.json');
+const config = require('./config.json');
 const store = require('./store');
 const { COLORS, text, sep } = require('./ui');
 const tickets = require('./tickets');

@@ -1,9 +1,9 @@
 const fs = require('fs');
 const path = require('path');
-const config = require('../config.json');
+const config = require('./config.json');
 
 // Sur Render : DATA_PATH peut pointer vers un disque persistant (ex : /var/data/data.json)
-const FILE = process.env.DATA_PATH || path.join(__dirname, '..', 'data.json');
+const FILE = process.env.DATA_PATH || path.join(__dirname, 'data.json');
 
 const DEFAULT_GUILD = {
   embed: true,

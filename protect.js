@@ -1,5 +1,5 @@
 const { AuditLogEvent, Events, PermissionFlagsBits } = require('discord.js');
-const config = require('../config.json');
+const config = require('./config.json');
 const store = require('./store');
 const ui = require('./ui');
 const rank = require('./rank');

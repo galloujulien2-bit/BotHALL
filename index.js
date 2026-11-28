@@ -9,25 +9,25 @@ try {
 }
 const { Client, GatewayIntentBits, Partials, Events, Options } = require('discord.js');
 const config = require('./config.json');
-const store = require('./src/store');
-const ui = require('./src/ui');
-const panel = require('./src/panel');
-const protect = require('./src/protect');
-const mod = require('./src/mod');
-const tickets = require('./src/tickets');
-const autorole = require('./src/autorole');
-const welcome = require('./src/welcome');
-const dm = require('./src/dm');
-const presence = require('./src/presence');
-const perms = require('./src/perms');
-const rank = require('./src/rank');
-const stats = require('./src/stats');
-const giveaway = require('./src/giveaway');
-const statusRole = require('./src/statusrole');
-const invites = require('./src/invites');
-const voice = require('./src/voice');
-const backup = require('./src/backup');
-const pass = require('./src/pass');
+const store = require('./store');
+const ui = require('./ui');
+const panel = require('./panel');
+const protect = require('./protect');
+const mod = require('./mod');
+const tickets = require('./tickets');
+const autorole = require('./autorole');
+const welcome = require('./welcome');
+const dm = require('./dm');
+const presence = require('./presence');
+const perms = require('./perms');
+const rank = require('./rank');
+const stats = require('./stats');
+const giveaway = require('./giveaway');
+const statusRole = require('./statusrole');
+const invites = require('./invites');
+const voice = require('./voice');
+const backup = require('./backup');
+const pass = require('./pass');
 
 const client = new Client({
   intents: [
