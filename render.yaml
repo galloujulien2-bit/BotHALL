@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: seoul-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: TOKEN
+        sync: false
+      - key: NODE_VERSION
+        value: 20

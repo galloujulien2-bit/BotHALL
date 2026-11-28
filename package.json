@@ -1,0 +1,18 @@
+{
+  "name": "bot-protect",
+  "version": "1.0.0",
+  "description": "Bot Discord de protection (Components V2)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.21.0",
+    "@napi-rs/canvas": "^0.1.65",
+    "gifenc": "^1.0.3",
+    "gifuct-js": "^2.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

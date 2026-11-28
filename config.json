@@ -1,0 +1,36 @@
+{
+  "token": "",
+  "prefix": "!",
+  "footer": "Bot équipe Seoul",
+  "questGifs": [],
+  "emojis": {
+    "giveaway": "<:250885giveaway:1576239568540409947>",
+    "folder": "<:786744whitefolder:1576239803970879549>"
+  },
+  "owners": [
+    "1551969555188813899"
+  ],
+  "colors": {
+    "main": "#5865F2",
+    "success": "#57F287",
+    "error": "#ED4245",
+    "warn": "#FEE75C"
+  },
+  "limits": {
+    "spam": {
+      "messages": 5,
+      "seconds": 5
+    },
+    "spamMuteMinutes": 5,
+    "mentions": 5,
+    "roleAdds": {
+      "count": 3,
+      "seconds": 10
+    },
+    "bans": {
+      "count": 3,
+      "seconds": 10
+    }
+  },
+  "backupChannel": ""
+}
