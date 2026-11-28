@@ -7,7 +7,7 @@ try {
 } catch {
   // pas de .env
 }
-const { Client, GatewayIntentBits, Partials, Events } = require('discord.js');
+const { Client, GatewayIntentBits, Partials, Events, Options } = require('discord.js');
 const config = require('./config.json');
 const store = require('./src/store');
 const ui = require('./src/ui');
@@ -42,7 +42,19 @@ const client = new Client({
     GatewayIntentBits.GuildVoiceStates,
     GatewayIntentBits.GuildMessageReactions
   ],
-  partials: [Partials.GuildMember, Partials.Message, Partials.Reaction, Partials.Channel]
+  partials: [Partials.GuildMember, Partials.Message, Partials.Reaction, Partials.Channel],
+  // Limite ce que discord.js garde en mémoire (Render gratuit = 512 Mo)
+  makeCache: Options.cacheWithLimits({
+    ...Options.DefaultMakeCacheSettings,
+    MessageManager: 50,
+    ReactionManager: 0,
+    GuildEmojiManager: 200,
+    PresenceManager: 2000
+  }),
+  sweepers: {
+    ...Options.DefaultSweeperSettings,
+    messages: { interval: 600, lifetime: 1800 }
+  }
 });
 
 const prefix = config.prefix || '!';
@@ -194,7 +206,14 @@ statusRole.register(client);
 voice.register(client);
 pass.register(client);
 
-process.on('unhandledRejection', (e) => console.error(e));
+process.on('unhandledRejection', (e) => console.error('[erreur]', e));
+process.on('uncaughtException', (e) => console.error('[erreur grave]', e));
+
+// Mémoire : petit rapport toutes les 30 min dans les logs Render
+setInterval(() => {
+  const mb = Math.round(process.memoryUsage().rss / 1024 / 1024);
+  console.log(`[mémoire] ${mb} Mo utilisés`);
+}, 30 * 60 * 1000);
 
 // Render (web service gratuit) : petit serveur web pour que l'hébergeur voie le bot en ligne
 if (process.env.PORT) {

@@ -908,7 +908,10 @@ async function resetXp(guild) {
 
 /* ---------- classement automatique (mis à jour toutes les heures) ---------- */
 
-const LIVE_EVERY = 60 * 1000; // classement auto : toutes les minutes
+const ON_RENDER = Boolean(process.env.RENDER);
+// Render gratuit = petit processeur : classement auto toutes les 10 min et en image fixe (le GIF est trop lourd)
+const LIVE_EVERY = (ON_RENDER ? 10 : 1) * 60 * 1000;
+const LIVE_GIF = !ON_RENDER || process.env.LIVE_GIF === '1';
 
 function liveCfg(guildId) {
   const l = cfg(guildId);
@@ -931,14 +934,14 @@ async function updateLive(guild, force = false) {
   const sig = topSignature(guild.id);
   if (!force && live.message && live.sig === sig) return true; // rien n'a changé
   live.sig = sig;
-  const img = await topImage(guild, null, true).catch(() => null);
+  const img = await topImage(guild, null, LIVE_GIF).catch(() => null);
   if (!img) return false;
 
   const now = Date.now();
   const c = new ContainerBuilder().setAccentColor(COLORS.main);
   c.addMediaGalleryComponents(new MediaGalleryBuilder().addItems(new MediaGalleryItemBuilder().setURL(`attachment://${img.name}`)));
   const payload = {
-    components: [c, ui.text(`-# Mis à jour <t:${Math.floor(now / 1000)}:R> · se met à jour toutes les minutes${footerLine()}`)],
+    components: [c, ui.text(`-# Mis à jour <t:${Math.floor(now / 1000)}:R> · se met à jour ${ON_RENDER ? 'toutes les 10 minutes' : 'toutes les minutes'}${footerLine()}`)],
     files: [{ attachment: img.buf, name: img.name }],
     flags: MessageFlags.IsComponentsV2,
     allowedMentions: { parse: [] }
